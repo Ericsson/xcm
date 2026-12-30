@@ -4780,6 +4780,14 @@ int ctl_visit_pid_socks(pid_t pid)
 #endif
 
 
+static void set_errno_cb(const char *name, enum xcm_attr_type type,
+			 void *value, size_t len, void *cb_data)
+{
+    bool *called = cb_data;
+    *called = true;
+    errno = EINVAL;
+}
+
 int shared_tc_basic(void)
 {
     int i;
@@ -4805,6 +4813,12 @@ int shared_tc_basic(void)
 	struct xcm_socket *client_conn = tu_connect_retry(test_addr, 0);
 
 	CHK(client_conn != NULL);
+
+	bool called = false;
+	errno = EDOM;
+	xcm_attr_get_all(client_conn, set_errno_cb, &called);
+	CHKERRNOEQ(EDOM);
+	CHK(called);
 
 	CHKNOERR(check_blocking(client_conn, true));
 

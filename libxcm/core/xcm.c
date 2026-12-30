@@ -722,9 +722,13 @@ int xcm_attr_getf_bin(struct xcm_socket *s, void *value, size_t capacity,
 
 void xcm_attr_get_all(struct xcm_socket *s, xcm_attr_cb cb, void *cb_data)
 {
+    UT_SAVE_ERRNO;
+
     struct attr_tree *attr_tree = build_attr_tree(s);
 
     attr_tree_get_all(attr_tree, cb, cb_data);
 
     attr_tree_destroy(attr_tree);
+
+    UT_RESTORE_ERRNO_DC;
 }
