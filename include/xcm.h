@@ -1383,9 +1383,9 @@ extern "C" {
  * The TLS transport supports verifying the remote peer's certificate
  * subject name against an application-specified expected name, or a
  * set of names. "Subject name" here is used as per RFC 6125
- * definition, and is either a Distingushed Name (DN) of the X.509
- * certificate's subject field, or a DNS type subject alternative name
- * extension. XCM does not make any distinction between the two.
+ * definition, and is either the Common Name (CN) attribute of the
+ * X.509 certificate's subject field, or a DNS type subject alternative
+ * name extension. XCM does not make any distinction between the two.
  *
  * Subject name verification may be enabled by setting the
  * "tls.verify_peer_name" socket attribute to true. It is disabled by
